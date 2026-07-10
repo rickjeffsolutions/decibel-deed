@@ -1,0 +1,73 @@
+# requirements.txt
+# decibel-deed — python deps
+# last touched: sometime in june, don't remember
+# TODO: actually audit this file before the v0.4 release, half of these are dead weight
+
+# --- core web stuff ---
+flask==2.3.3
+flask-cors==4.0.0
+flask-sqlalchemy==3.1.1
+gunicorn==21.2.0
+werkzeug==2.3.7
+
+# --- audio processing (the whole reason this app exists) ---
+librosa==0.10.1
+soundfile==0.12.1
+numpy==1.24.4
+pydub==0.25.1
+# NOTE: pyaudio needs portaudio on the system, ask Rafael if the deploy box has it
+# he kept forgetting to install it in march and everything exploded
+PyAudio==0.2.14
+
+# --- db / ORM ---
+psycopg2-binary==2.9.9
+alembic==1.12.0
+
+# --- pdf generation for the actual citation documents ---
+reportlab==4.0.6
+pypdf==3.16.4
+Jinja2==3.1.2
+
+# --- geo / address lookup ---
+geopy==2.4.1
+shapely==2.0.2
+
+# --- http / API clients ---
+requests==2.31.0
+httpx==0.25.0
+
+# --- validation ---
+pydantic==2.4.2
+marshmallow==3.20.1
+
+# --- scheduling (noise complaints come in at 3am, obviously) ---
+celery==5.3.4
+redis==5.0.1
+
+# --- auth ---
+PyJWT==2.8.0
+bcrypt==4.0.1
+python-dotenv==1.0.0
+
+# --- these were for the "smart classification" feature Nina prototyped in Q1 ---
+# never got merged, #CR-2291 still open, nobody uses these but I'm scared to remove them
+# пожалуйста не трогайте это
+tensorflow==2.14.0
+torch==2.1.0
+# torch takes forever to install, container builds are now 14min because of this, sorry
+pandas==2.1.1
+scipy==1.11.3
+
+# --- misc utils ---
+python-dateutil==2.8.2
+pytz==2023.3
+click==8.1.7
+tqdm==4.66.1
+Pillow==10.0.1
+python-multipart==0.0.6
+
+# --- dev / test (should probably move to requirements-dev.txt but whatever) ---
+pytest==7.4.2
+pytest-flask==1.3.0
+black==23.9.1
+# TODO: 不要忘了 add flake8 back after the config argument with Marcus settles down

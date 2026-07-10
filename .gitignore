@@ -1,0 +1,123 @@
+# DecibelDeed .gitignore
+# started this around 2am after fatima pushed her calibration dump AGAIN
+# por favor, please, никогда не коммить sensor logs
+
+# env / secrets — do NOT ask me why there are three of these
+.env
+.env.local
+.env.*.local
+.env.production
+secrets.yaml
+secrets.local.yaml
+config/keys.json
+# TODO: move the twilio creds out of sensor_bridge.py before we open-source (#441)
+
+# python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+MANIFEST
+
+# venvs — dmitri keeps naming these differently, covering all of them
+venv/
+.venv/
+env/
+ENV/
+venv_dd/
+.venv_sensor/
+venv_test/
+
+# sensor dump cache — these get HUGE, ~3GB from a single weekend event
+sensor_dumps/
+*.sdump
+*.rawdump
+cache/sensor/
+local_cache/
+tmp_readings/
+/data/raw/
+/data/scratch/
+
+# calibration scratch — blocked on CR-2291, do not delete folder structure
+calibration/scratch/
+calibration/tmp/
+*.cal.tmp
+*.calib_wip
+scratchpad_calib/
+# why does this folder keep regenerating itself, 不要问我为什么
+
+# legal export staging (never commit, PII in here)
+exports/staging/
+exports/draft/
+*.citation_draft
+*.legal_tmp
+pending_citations/
+
+# node (dashboard frontend)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp
+.pnp.js
+.yarn/cache
+.yarn/unplugged
+dist/
+.next/
+out/
+
+# logs
+logs/
+*.log
+*.log.*
+nohup.out
+sensor.out
+
+# db
+*.sqlite3
+*.db
+*.db-journal
+/db/local/
+
+# OS nonsense
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+
+# coverage / test artifacts
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.tox/
+nosetests.xml
+coverage.xml
+
+# docker local overrides — пока не трогай это
+docker-compose.override.yml
+.docker/local/
